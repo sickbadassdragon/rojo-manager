@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:RojoManager" x:Class="RojoManager.MainWindow"
+        Title="Rojo Manager" Width="980" Height="600" MinWidth="760" MinHeight="400"
+        WindowStartupLocation="CenterScreen" DragDrop.AllowDrop="True">
+  <Grid Margin="16" RowDefinitions="Auto,*" ColumnDefinitions="320,*">
+
+    <DockPanel Grid.ColumnSpan="2" Margin="4,0,0,14" LastChildFill="False">
+      <Image Source="/Assets/logo.png" Height="40" RenderOptions.BitmapInterpolationMode="HighQuality" AutomationProperties.Name="Rojo"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button Content="New project" Click="OnNew"/>
+        <Button Content="Add project" Click="OnAdd"/>
+        <Button x:Name="PluginButton" Content="Install Rojo plugin" Click="OnPlugin" ToolTip.Tip="Installs the newest Rojo plugin in Roblox Studio"/>
+        <Button Content="Settings" Click="OnSettings"/>
+        <Button x:Name="StopAll" Content="Stop all" Click="OnStopAll"/>
+      </StackPanel>
+    </DockPanel>
+
+    <ListBox x:Name="List" Grid.Row="1" SelectionChanged="OnSelect" DoubleTapped="OnListDoubleTapped"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="local:Server">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Ellipse Width="10" Height="10" Fill="{Binding Dot}" Margin="0,5,12,0" VerticalAlignment="Top"/>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Text="{Binding Status}" FontSize="12" Opacity=".75" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <Path Grid.Column="2" IsVisible="{Binding Pinned}" ToolTip.Tip="Pinned" AutomationProperties.Name="Pinned"
+                  Data="M9.5,1 L15,6.5 L13.6,7.4 L11,7.2 L8.4,9.8 L8.4,12.6 L7.2,13.6 L4.7,11.1 L1,15 L4.9,11.3 L2.4,8.8 L3.4,7.6 L6.2,7.6 L8.8,5 L8.6,2.4 Z"
+                  Stroke="{Binding $parent[ListBox].Foreground}" StrokeThickness="1" StrokeJoin="Round" Opacity=".75" Width="14" Height="14" Stretch="Uniform"
+                  Margin="8,4,0,0" VerticalAlignment="Top"/>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <TextBlock x:Name="Empty" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="24" Opacity=".7"
+               IsHitTestVisible="False"
+               Text="No projects yet. Right-click a project folder and choose Serve with Rojo, or drop one here."/>
+
+    <DockPanel x:Name="Detail" x:DataType="local:Server" Grid.Row="1" Grid.Column="1" Margin="18,0,0,0" IsVisible="False">
+      <TextBlock DockPanel.Dock="Top" Text="{Binding Name}" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+      <TextBlock DockPanel.Dock="Top" Text="{Binding Details}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+      <TextBlock DockPanel.Dock="Top" Text="{Binding Location}" ToolTip.Tip="{Binding Location}" Opacity=".7" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+      <WrapPanel DockPanel.Dock="Top" Margin="0,12,0,4">
+        <WrapPanel.Styles>
+          <Style Selector="Button"><Setter Property="Margin" Value="0,0,8,8"/></Style>
+        </WrapPanel.Styles>
+        <Button x:Name="StartButton" Classes="accent" Content="Start" Click="OnStart"/>
+        <Button x:Name="StopButton" Classes="accent" Content="Stop" Click="OnStop"/>
+        <Button x:Name="RestartButton" Content="Restart" Click="OnRestart"/>
+        <Button x:Name="PortButton" Content="Change port" Click="OnPort"/>
+        <Button x:Name="PinButton" Click="OnPin"/>
+        <Button x:Name="FolderButton" Content="Open folder" Click="OnFolder"/>
+        <Button x:Name="WebButton" Content="Open in browser" Click="OnWeb"/>
+        <Button x:Name="RemoveButton" Content="Remove from list" Click="OnRemove"/>
+      </WrapPanel>
+      <TextBox x:Name="Output" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace" FontSize="12"
+               VerticalContentAlignment="Top" AcceptsReturn="True" AutomationProperties.Name="Rojo output"/>
+    </DockPanel>
+  </Grid>
+</Window>

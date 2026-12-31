@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Rojo Manager
+Comment=Serve and manage Rojo projects
+Exec=/opt/rojo-manager/RojoManager
+Icon=rojo-manager
+Categories=Development;
+StartupWMClass=RojoManager

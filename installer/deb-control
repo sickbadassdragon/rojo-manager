@@ -1,0 +1,13 @@
+Package: rojo-manager
+Version: @VERSION@
+Architecture: amd64
+Maintainer: sickbadassdragon <sickbadassdragon@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: libc6, libgcc-s1, libstdc++6, zlib1g, libssl3t64 | libssl3 | libssl1.1, ca-certificates, libx11-6, libice6, libsm6, libfontconfig1, util-linux
+Suggests: python3-nautilus
+Section: devel
+Priority: optional
+Homepage: https://github.com/sickbadassdragon/rojo-manager
+Description: Serve and manage Rojo projects
+ Adds "Serve with Rojo" to the folder right-click menu and manages every Rojo
+ server from one window. Not made by the Rojo team.

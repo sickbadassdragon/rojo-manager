@@ -1,0 +1,11 @@
+#!/bin/sh
+# The right-click and startup entries belong to each user, who turned them on in the app. They would do
+# nothing once it's gone, so they go too. Updates keep them.
+set -e
+[ "$1" = remove ] || exit 0
+getent passwd | while IFS=: read -r name _ id _ _ home _; do
+    [ "$id" -ge 1000 ] && [ -f "$home/.rojo-manager/settings.json" ] || continue
+    runuser -u "$name" -- env HOME="$home" /opt/rojo-manager/RojoManager quit </dev/null >/dev/null 2>&1 || true
+    runuser -u "$name" -- env HOME="$home" /opt/rojo-manager/RojoManager setup --menu off --startup off </dev/null >/dev/null 2>&1 || true
+done
+exit 0
